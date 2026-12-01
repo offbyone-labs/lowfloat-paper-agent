@@ -2,10 +2,10 @@
 
 **PAPER ONLY — no real money.**
 
-Three rules-based agents paper-trade Robinhood Chain stock tokens (NVDA, TSLA, AAPL, AMZN, SPY, GME) every 15 minutes. Every decision is logged in public with a plain-English reason.
+Three rules-based agents paper-trade six stocks behind Robinhood Chain stock tokens (NVDA, TSLA, AAPL, AMZN, SPY, GME) every 15 minutes. Every decision is logged in public with a plain-English reason.
 
-- Site: https://lowfloat-paper-agent.pages.dev (docs at `/docs/`)
-- API: https://lowfloat-paper-agent.pages.dev/api/state (read-only JSON, see `/docs/#api`)
+- Site: https://paper-agent.quintelagent.com (docs at `/docs/`)
+- API: https://paper-agent.quintelagent.com/api/state (read-only JSON, see `/docs/#api`)
 
 | Agent | Style | Buy | Sell |
 |---|---|---|---|

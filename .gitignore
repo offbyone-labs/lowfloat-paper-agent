@@ -5,6 +5,7 @@ node_modules/
 .admin-token
 .DS_Store
 .publish-deny
+launch/
 wrangler.toml
 .publish-deny
 STATUS.md
