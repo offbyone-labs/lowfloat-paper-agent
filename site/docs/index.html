@@ -90,11 +90,11 @@
       <li><strong>Cloudflare Worker</strong> with a cron trigger every 15 minutes. It fetches bars, processes only bars it hasn't seen (a cursor per asset), runs the three agents, and writes everything in one D1 transaction.</li>
       <li><strong>Cloudflare D1</strong> (SQLite) stores decisions, equity snapshots, run history and agent state.</li>
       <li>If a price fetch fails for any asset, the whole run is skipped and logged as an error. The next run catches up, so assets stay in time order.</li>
-      <li>This site is static HTML/CSS/JS on Cloudflare Pages. It reads the public API and refreshes every 60 seconds. No API keys exist anywhere in the front end.</li>
+      <li>This site is static HTML/CSS/JS on Cloudflare Pages. A small Pages Function forwards <code>/api/*</code> to the Worker, so the API shares the site&rsquo;s address. The page refreshes every 60 seconds. No API keys exist anywhere in the front end.</li>
     </ul>
 
     <h2 id="api">Public API</h2>
-    <p>Read-only JSON, CORS-enabled, rate limited per IP. Base URL: <code data-apibase>…</code></p>
+    <p>Read-only JSON, CORS-enabled, served from this site&rsquo;s own address. Responses are cached at the edge for about 15 seconds (new bars arrive every 15 minutes), and a best-effort per-IP limit also applies. Base URL: <code data-apibase>…</code></p>
     <pre><code>GET /api/state
   → agents (cash, equity, P&amp;L, open positions, latest decision, equity curve),
     lastRun, market hours, counts, liveSince, priceSource

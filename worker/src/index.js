@@ -32,12 +32,12 @@ export default {
         const ip = req.headers.get("x-client-ip") || req.headers.get("cf-connecting-ip") || "anon";
         const { success } = await env.LIMITER.limit({ key: ip });
         if (!success) return json({ error: "rate_limited", retryAfterSec: 60 }, 429);
-      } catch (_) {}
+      } catch (e) { console.error("rate limiter error", String(e)); }
     }
 
     try {
       if (url.pathname.startsWith("/api/admin/")) return await admin(req, env, url);
-      if (req.method !== "GET") return json({ error: "method_not_allowed" }, 405);
+      if (req.method !== "GET" && req.method !== "HEAD") return json({ error: "method_not_allowed" }, 405);
       if (url.pathname === "/api/state") return await cached("state", 15, () => getState(env));
       if (url.pathname === "/api/log") return await getLog(env, url);
       if (url.pathname === "/api/health") return json({ ok: true, now: nowSec(), paperOnly: true });
@@ -250,7 +250,7 @@ function safeEq(a, b) {
 function cors() {
   return {
     "Access-Control-Allow-Origin": "*",
-    "Access-Control-Allow-Methods": "GET, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, HEAD, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type",
     "Access-Control-Max-Age": "86400",
   };
