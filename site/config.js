@@ -13,5 +13,5 @@ window.SITE = {
   explorerBase: "https://robinhoodchain.blockscout.com/address/", // CA is appended
   ponsHome: "https://ponsfamily.com",
   githubUrl: "https://github.com/offbyone-labs/lowfloat-paper-agent", // public source (anonymous Lowfloat account); null = link hidden
-  xUrl: null,       // e.g. "https://x.com/<handle>"; null = link hidden
+  xUrl: "https://x.com/LowFloatLabs",  // null = link hidden
 };
