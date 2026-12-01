@@ -1,0 +1,10 @@
+node_modules/
+.wrangler/
+.dev.vars
+*.local
+.admin-token
+.DS_Store
+.publish-deny
+wrangler.toml
+.publish-deny
+STATUS.md
