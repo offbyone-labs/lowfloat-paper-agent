@@ -2,8 +2,8 @@
 // Any link left as null is hidden on the page (never shown as a dead link).
 window.COIN = {
   ticker: "PAPR",   // coin ticker (no $). Placeholder — change if you pick a different one.
-  ca: null,         // contract address on Robinhood Chain; null = "launching today on Pons"
-  ponsUrl: null,    // the coin's Pons page, e.g. "https://ponsfamily.com/launchpad/<ca>"; null = Buy disabled
+  ca: "0xd6491a5d260d4bc02442fe567f01aa9333a4a383",         // contract address on Robinhood Chain; null = "launching today on Pons"
+  ponsUrl: "https://ponsfamily.com/launchpad/0xd6491a5d260d4bc02442fe567f01aa9333a4a383",    // the coin's Pons page, e.g. "https://ponsfamily.com/launchpad/<ca>"; null = Buy disabled
 };
 
 window.SITE = {

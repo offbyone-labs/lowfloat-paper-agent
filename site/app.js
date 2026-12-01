@@ -67,7 +67,9 @@
         } catch (_) {
           const r = document.createRange(); r.selectNodeContents(caEl);
           const s = getSelection(); s.removeAllRanges(); s.addRange(r);
-          label.textContent = "Selected — press Copy";
+          let ok = false;
+          try { ok = document.execCommand("copy"); } catch (_) {}
+          label.textContent = ok ? "Copied" : "Selected — press Ctrl/Cmd+C";
         }
         setTimeout(() => (label.textContent = "Copy CA"), 1800);
       });
